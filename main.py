@@ -96,21 +96,66 @@
 # driver.quit()
 
 # dealing with alerts
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.alert import Alert
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+# from selenium import webdriver
+# from selenium.webdriver.common.by import By
+# from selenium.webdriver.common.alert import Alert
+# from selenium.webdriver.support.ui import WebDriverWait
+# from selenium.webdriver.support import expected_conditions as EC
 
-driver=webdriver.Chrome()
-driver.get("https://the-internet.herokuapp.com/javascript_alerts")
+# driver=webdriver.Chrome()
+# driver.get("https://the-internet.herokuapp.com/javascript_alerts")
 
 # click on the alert button     
-button1=driver.find_element(By.XPATH,"//button[@onclick='jsAlert()']").click()
+# button1=driver.find_element(By.XPATH,"//button[@onclick='jsAlert()']").click()
 
-wait=WebDriverWait(driver,10)
-alert=wait.until(EC.alert_is_present())
-alert_text=alert.text
-print(alert_text)
-alert.accept()
-driver.quit()
+# wait=WebDriverWait(driver,10)
+# alert=wait.until(EC.alert_is_present())
+# alert_text=alert.text
+# print(alert_text)
+# alert.accept()
+# driver.quit()
+
+
+# # Second Alert: Confirmation Alert (OK / Cancel)
+
+# # 1. Initialize explicit wait
+# wait = WebDriverWait(driver, 10)
+
+# # 2. Locate the confirmation button
+# confirm_button = driver.find_element(
+#     By.XPATH,
+#     "//button[@onclick='jsConfirm()']"
+# )
+
+# # 3. Click the button to trigger the alert
+# confirm_button.click()
+
+# # 4. Wait until the alert appears
+# alert = wait.until(EC.alert_is_present())
+
+# # 5. Get and print alert text
+# alert_text = alert.text
+# print("Alert Message:", alert_text)
+
+# # 6. Accept the alert (OK)
+# alert.accept()
+
+# # 7. Verify the confirmation result
+# confirmation_message = driver.find_element(
+#     By.ID,
+#     "result"
+# ).text
+
+# print("Confirmation Result:", confirmation_message)
+
+# third Alert: Prompt Alert (Input Text)
+# button3 = driver.find_element(
+#     By.XPATH,
+#     "//button[@onclick='jsPrompt()']"
+# )
+# button3.click()
+# alert = WebDriverWait(driver, 10).until(EC.alert_is_present())
+# alert.send_keys("Hello, this is a test input!")
+# alert.accept()
+# assert "You entered: Hello, this is a test input!" in driver.find_element(By.ID, "result").text
+# print("Prompt Result:", driver.find_element(By.ID, "result").text)
